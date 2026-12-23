@@ -6,15 +6,15 @@ $container-max-widths: (
   xl: 1140px
 );
 
-// Dark theme, same palette as the landing page (assets/home.css)
-$body-bg: #090b0f;
-$body-color: #e9ecf1;
-$text-muted: #97a1b2;
-$border-color: #232936;
+// Light theme, same palette as the landing page (assets/home.css)
+$body-bg: #f5f7fa;
+$body-color: #151a23;
+$text-muted: #566072;
+$border-color: #d5dce6;
 $figure-caption-color: $text-muted;
 
-// Electric blue, lightened to read well on the dark background
-$link-color: #4d8dff;
+// Blue, dark enough to read well on the light background
+$link-color: #1d5fe0;
 $link-hover-color: $link-color;
 
 @import "bootstrap/scss/bootstrap";
@@ -31,7 +31,7 @@ $link-hover-color: $link-color;
 }
 
 html {
-    color-scheme: dark;
+    color-scheme: light;
     font-size: 21px;
 }
 
@@ -92,7 +92,7 @@ aside {
         text-decoration: underline;
     }
 
-    .navbar-dark {
+    .navbar-light {
         .navbar-toggler:not(.collapsed) {
             background-color: $body-color;
             color: $body-bg;
@@ -171,6 +171,35 @@ main {
         video {
             display: block;
             width: 100%;
+        }
+
+        .award {
+            color: $link-color;
+            white-space: nowrap;
+        }
+
+        // Headline results: a big number with a short explanation under it
+        .stats {
+            display: grid;
+            font-size: .7rem;
+            gap: .75rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-bottom: 1rem;
+
+            > div {
+                border-top: 1px solid $border-color;
+                padding-top: .5rem;
+            }
+
+            dt {
+                font-size: 1.35rem;
+                line-height: 1.1;
+                margin: 0 0 .25rem;
+            }
+
+            dd {
+                margin: 0;
+            }
         }
     }
 

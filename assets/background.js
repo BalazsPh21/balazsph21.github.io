@@ -10,10 +10,10 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Colors match the site palette (assets/styles.scss, assets/home.css)
-    var CONTOUR = "rgba(77, 141, 255, 0.09)";
-    var CONTOUR_MAJOR = "rgba(77, 141, 255, 0.16)";
-    var TRAIL = "77, 141, 255";
-    var MINIMUM = "rgba(151, 161, 178, 0.35)";
+    var CONTOUR = "rgba(29, 95, 224, 0.11)";
+    var CONTOUR_MAJOR = "rgba(29, 95, 224, 0.20)";
+    var TRAIL = "29, 95, 224";
+    var MINIMUM = "rgba(86, 96, 114, 0.45)";
 
     var MAX_TRAJECTORIES = 5;
     var TRAIL_LENGTH = 170;

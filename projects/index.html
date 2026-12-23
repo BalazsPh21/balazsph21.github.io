@@ -17,8 +17,8 @@
         <link href="https://fonts.googleapis.com/css?family=Roboto:400,400italic,700&display=swap" rel="stylesheet">
 
         <!-- https://getbootstrap.com/ -->
-        <link href="/assets/styles.css?v=20261119" rel="stylesheet">
-        <script defer src="/assets/background.js?v=20261119"></script>
+        <link href="/assets/styles.css?v=20261223-2" rel="stylesheet">
+        <script defer src="/assets/background.js?v=20261223-2"></script>
         <script src="/assets/bootstrap.bundle.min.js"></script>
 
         <!-- https://fontawesome.com/icons -->
@@ -47,7 +47,7 @@
                         <a aria-label="LinkedIn" class="text-body" href="https://www.linkedin.com/in/balazstuba/"><i class="fab fa-linkedin"></i></a>
                         <a aria-label="Google Scholar" class="text-body" href="https://scholar.google.hu/citations?user=1i9Al_cAAAAJ&hl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 20px; height: 18px;"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg></a>
                     </p>
-                    <nav class="d-block mb-4 p-0 navbar navbar-expand-md navbar-dark">
+                    <nav class="d-block mb-4 p-0 navbar navbar-expand-md navbar-light">
                         <button aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation" class="collapsed mt-3 navbar-toggler" data-bs-target="#navbar" data-bs-toggle="collapse" type="button">
                             <i class="fas fa-bars"></i>
                         </button>
@@ -90,6 +90,7 @@
 
                         Local video (file in /assets/media/):
                         <video controls muted playsinline preload="metadata" src="/assets/media/FILE.mp4"></video>
+                        For a short clip that plays by itself while on screen, add: class="loop" loop
 
                         Photo (file in /assets/media/):
                         <figure class="figure">
@@ -98,28 +99,55 @@
                         </figure>
                     -->
 
-                    <section class="project" id="orca-hand">
-                        <h1 class="mb-0">High-Speed Dexterous Manipulation with the ORCAv2 Robot Hand</h1>
-                        <p class="meta">Real-World Robotics, ETH Zürich &middot; Sep 2026 - present</p>
-                        <!-- media: orca-hand -->
-                        <figure class="figure">
-                            <video aria-label="The ORCAv2 robot hand rotating a cube in its fingers with a reinforcement learning policy" controls muted playsinline poster="/assets/media/orca-cube-rotation-poster.jpg" preload="metadata" src="/assets/media/orca-cube-rotation.mp4"></video>
-                            <figcaption class="figure-caption text-end">In-hand cube rotation on the standard ORCAv2 hand with Feetech servos, not yet the high-speed QDD hand</figcaption>
+                    <section class="project" id="fast-hand">
+                        <h1 class="mb-0">High-Speed Robot Hand</h1>
+                        <p class="meta">Real-World Robotics, ETH Zürich &middot; Sep - Dec 2026 &middot; <span class="award"><i aria-hidden="true" class="fas fa-trophy"></i> Best Project Award</span></p>
+                        <!-- media: fast-hand -->
+                        <figure class="figure d-block">
+                            <video aria-label="Collage of the high-speed hand: spinning a cube in its palm in the center, surrounded by clicking a computer mouse, screwing a nut, playing rock-paper-scissors against a person, counting on its fingers, and dropping and catching a bar" class="loop" controls loop muted playsinline poster="/assets/media/fast-hand-poster.jpg" preload="metadata" src="/assets/media/fast-hand.mp4"></video>
+                            <figcaption class="figure-caption text-end">Demonstrations of the capabilities of our fast robotic hand</figcaption>
                         </figure>
-                        <p>The project has two parts. First, we taught an ORCAv2 hand, driven by Feetech servo motors, to rotate a cube in its fingers. Then we designed and built a second hand around stronger and faster quasi-direct-drive (QDD) finger actuators to push manipulation speed as far as we could.</p>
-                        <details class="small">
-                            <summary>Details</summary>
-                            <ul class="mt-2">
-                                <li><strong>In-hand cube rotation:</strong> trained the policy with massively parallel reinforcement learning in Isaac Lab and PyTorch, then transferred it from simulation to the physical hand, where it reaches 30 rotations per minute on average.</li>
-                                <li><strong>High-speed hand:</strong> redesigned the hand mechanically and electrically for the QDD actuators. I developed the C++ CAN FD driver and ROS 2 interface for them, including joint-to-motor mapping, telemetry handling and a 600 Hz control loop.</li>
-                                <li>The new hand clicks a computer mouse more than 2,000 times per minute and fastens a nut onto a screw at a very high speed.</li>
-                            </ul>
-                        </details>
+                        <p>We made the ORCA v2 hand much faster by replacing its finger servos with quasi-direct-drive motors. I mainly worked on the firmware, the ROS 2 driver, and some cool demos. The hand stays in the Soft Robotics Lab at ETH, where researchers will use it for their own work.</p>
+                        <dl class="stats">
+                            <div>
+                                <dt>1,686</dt>
+                                <dd>mouse clicks</dd>
+                            </div>
+                            <div>
+                                <dt>88 rpm</dt>
+                                <dd>cube rotation</dd>
+                            </div>
+                            <div>
+                                <dt>161 rpm</dt>
+                                <dd>nut screwing</dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section class="project" id="orca-hand">
+                        <h1 class="mb-0">In-Hand Cube Rotation</h1>
+                        <p class="meta">Real-World Robotics, ETH Zürich &middot; Sep - Dec 2026 &middot; <span class="award"><i aria-hidden="true" class="fas fa-trophy"></i> 1st place</span></p>
+                        <!-- media: orca-hand -->
+                        <figure class="figure d-block">
+                            <video aria-label="The ORCA v2 robot hand rotating a cube in its fingers with a reinforcement learning policy" controls muted playsinline poster="/assets/media/orca-cube-rotation-poster.jpg" preload="metadata" src="/assets/media/orca-cube-rotation.mp4"></video>
+                        </figure>
+                        <p>We taught an ORCA v2 hand, driven by Feetech servo motors, to rotate a cube in its fingers. The policy was trained with PPO in Isaac Lab and reaches 35 rotations per minute on the real hand.</p>
+                    </section>
+
+                    <section class="project" id="cube-sorting">
+                        <h1 class="mb-0">Sorting Cubes by Color</h1>
+                        <p class="meta">Real-World Robotics, ETH Zürich &middot; Sep - Dec 2026 &middot; <span class="award"><i aria-hidden="true" class="fas fa-trophy"></i> 2nd place</span></p>
+                        <!-- media: cube-sorting -->
+                        <figure class="figure d-block">
+                            <video aria-label="A Franka arm with the ORCA v2 hand picking up red, then yellow cubes and dropping them on the side of the same color, seen from the front camera and the wrist camera" class="loop" controls loop muted playsinline poster="/assets/media/cube-sorting-poster.jpg" preload="metadata" src="/assets/media/cube-sorting.mp4"></video>
+                            <figcaption class="figure-caption text-end">Front camera and wrist camera</figcaption>
+                        </figure>
+                        <p>A Franka arm with the ORCA v2 hand sorts cubes by color, learned by imitation from teleoperated demonstrations. The policy is an ACT on frozen DINOv2 ViT-L image features. It predicts one second of motion at a time and sorts about 5 cubes in 30 seconds.</p>
                     </section>
 
                     <section class="project" id="event-relocalization">
                         <h1 class="mb-0">Relocalizing an Event Camera in a Map Built from Ordinary Images</h1>
-                        <p class="meta">Vision Algorithms for Mobile Robotics, ETH Zürich &middot; team of four &middot; Nov 2026 - present</p>
+                        <p class="meta">Vision Algorithms for Mobile Robotics, ETH Zürich &middot; Nov 2026 - Dec 2026</p>
                         <!-- media: event-relocalization -->
                         <p>Standard cameras struggle in the dark, under glare and during fast motion, while event cameras keep working there. We build a 3D map from RGB recordings made in ideal conditions, and then localize an event camera within that map when conditions are far from ideal, for example in the dark.</p>
                         <details class="small">
@@ -150,7 +178,7 @@
 
                     <section class="project" id="formula-student">
                         <h1 class="mb-0">Formula Student Driverless Race Car</h1>
-                        <p class="meta">BME Formula Racing Team &middot; Feb 2024 - Sep 2025 &middot; BSc thesis, Jan 2026</p>
+                        <p class="meta">BME Formula Racing Team &middot; Feb 2024 - Sep 2025</p>
                         <!-- media: formula-student -->
                         <figure class="figure">
                             <a href="/assets/media/formula-student-car.jpg"><img alt="The BME Formula Racing Team driverless race car driving between cones on a test track" class="figure-img img-fluid rounded" loading="lazy" src="/assets/media/formula-student-car.jpg"></a>
@@ -175,6 +203,22 @@
             </div>
 
         </div>
+
+        <script>
+            // Short clips (video.loop) play while on screen, unless the visitor prefers reduced motion
+            (function () {
+                if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        var v = entry.target;
+                        if (!entry.isIntersecting) { v.pause(); return; }
+                        var p = v.play();
+                        if (p && p.catch) p.catch(function () {});
+                    });
+                }, { threshold: 0.4 });
+                document.querySelectorAll('video.loop').forEach(function (v) { observer.observe(v); });
+            })();
+        </script>
 
     </body>
 
